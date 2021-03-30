@@ -1,4 +1,4 @@
-# main software installation
+# Main software installation
 The LIMIX QTL pipeline can be downloaded directly from [github](https://github.com/single-cell-genetics/limix_qtl) and placed where you want to use it.
 
 Direct download link: ```git clone https://github.com/single-cell-genetics/limix_qtl.git```
@@ -17,7 +17,7 @@ Here we create the environment "limix_qtl", and use limix version 2.
 
 `conda install -c anaconda pytest pytables`
 
-`conda install -c conda-forge bgen-reader`
+`conda install -c conda-forge bgen-reader==3.0.7`
 
 `pip install "limix <3,>=2"`
 
