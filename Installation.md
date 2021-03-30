@@ -38,7 +38,7 @@ From: continuumio/miniconda3
     conda config --add channels conda-forge
     conda install -c conda-forge pytest
     conda install -c conda-forge pytables
-    conda install -c conda-forge bgen-reader
+    conda install -c conda-forge bgen-reader==3.0.7
     conda install -c conda-forge matplotlib-venn
     pip install "limix <3,>=2"
     conda install -c conda-forge numpy-sugar
