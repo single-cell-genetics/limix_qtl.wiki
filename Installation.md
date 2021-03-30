@@ -2,7 +2,7 @@
 
 The LIMIX QTL pipeline can be downloaded directly from [github](https://github.com/single-cell-genetics/limix_qtl) and placed where you want to use it.
 
-Direct link: ```git clone https://github.com/single-cell-genetics/limix_qtl.git```
+Direct download link: ```git clone https://github.com/single-cell-genetics/limix_qtl.git```
 
 Next to the github package, you need install its dependencies. We recommend you either use conda or docker / singularity for this. Instructions below.
 
