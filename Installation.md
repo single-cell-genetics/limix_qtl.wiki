@@ -1,4 +1,62 @@
-#Installation using conda
+#Installation
+
+The LIMIX QTL pipeline can be downloaded directly from [github](https://github.com/single-cell-genetics/limix_qtl) and placed where you want to use it.
+
+Direct link: ```git clone https://github.com/single-cell-genetics/limix_qtl.git```
+
+Next to the github package, you need install its dependencies. We recommend you either use conda or docker / singularity for this. Instructions below.
 
 
-#Installation using docker/singularity
+# Dependencies
+## Installation using conda
+We recommend you install the limix based QTL mapping pipeline in a separate conda environment.
+Here we create the environment "limix_qtl", and use limix version 2.
+
+`conda create -n limix_qtl python=3 anaconda`
+
+`source activate limix_qtl`
+
+`conda install -c anaconda pytest pytables`
+
+`conda install -c conda-forge bgen-reader`
+
+`pip install "limix <3,>=2"`
+
+
+## Installation using docker/singularity
+
+```
+Bootrasp: docker
+From: continuumio/miniconda3
+######################## Limix based QTL mapping ###########################
+%runscript
+    export PATH=/opt/conda/bin:${PATH}
+    /bin/bash
+%post
+    export PATH=/opt/conda/bin:${PATH}
+    git clone https://github.com/single-cell-genetics/limix_qtl.git
+    conda packages
+    conda config --add channels conda-forge
+    conda install -c conda-forge pytest
+    conda install -c conda-forge pytables
+    conda install -c conda-forge bgen-reader
+    conda install -c conda-forge matplotlib-venn
+    pip install "limix <3,>=2"
+    conda install -c conda-forge numpy-sugar
+    conda install -c bioconda snakemake-minimal
+    # R
+    R apt-get -y install r-base
+    R --slave -e 'install.packages(c("BiocManager","dplyr","readr"))'
+    R --slave -e 'BiocManager::install(c("qvalue","multtest","rhdf5"))'
+##############################################################################
+```
+
+
+# Installation notes
+
+Some filesystems have file locking disabled, to be able to use the tool, which by default tries to lock the output file, use:
+	export HDF5_USE_FILE_LOCKING=FALSE
+
+Currently we only support limix 2, so please check you have installed the correct version.
+
+Please check and make sure your numpy is bound to intel MKL, which makes the analyses much faster (especially on intel machines). Please find further information [here](https://docs.anaconda.com/mkl-optimizations/index.html)
