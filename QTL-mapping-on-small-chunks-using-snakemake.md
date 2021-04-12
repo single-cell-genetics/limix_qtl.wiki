@@ -2,7 +2,9 @@ Information on snakemake
 
 
 ### Chunk file
-To run the pipeline
+To run the pipeline on chunks you can use your feature annotation file to create chunking file for the snakemake pipeline.
+
+Below is the R code to create such a chunking file. You can put the numbers of genes per chunk yourself (currently 50).
 
 
 
@@ -10,7 +12,7 @@ To run the pipeline
 library(matrixStats)
 
 #### gene annotation
-geneAnnot = read.delim("./FirstQuant/LCL.featureCounts.features_v2.tsv",as.is=T)
+geneAnnot = read.delim("./featureAnnotation.tsv",as.is=T)
 testCombinations = NULL
 
 #
