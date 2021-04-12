@@ -6,7 +6,8 @@ To run the pipeline
 
 
 
-`library(matrixStats)
+`
+library(matrixStats)
 
 #### gene annotation
 geneAnnot = read.delim("./FirstQuant/LCL.featureCounts.features_v2.tsv",as.is=T)
@@ -51,4 +52,5 @@ for(chr in unique(geneAnnot$Chr)){
     print(paste(chr,":",annotationRel$Start[chunks[i]],"-",annotationRel$End[(chunks[i+1]-1)],sep=""))
   }
 }
-sink()`
+sink()
+`
