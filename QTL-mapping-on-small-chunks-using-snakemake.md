@@ -6,7 +6,7 @@ To run the pipeline
 
 
 
-`
+```
 library(matrixStats)
 
 #### gene annotation
@@ -53,4 +53,4 @@ for(chr in unique(geneAnnot$Chr)){
   }
 }
 sink()
-`
+```
