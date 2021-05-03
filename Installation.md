@@ -17,7 +17,7 @@ Here we create the environment "limix_qtl", and use limix version 2.
 
 `conda install -c anaconda pytest pytables`
 
-`conda install -c conda-forge bgen-reader==3.0.7`
+`conda install -c conda-forge bgen=3.0.3 bgen-reader==3.0.7`
 
 `pip install "limix <3,>=2"`
 
@@ -38,7 +38,7 @@ From: continuumio/miniconda3
     conda config --add channels conda-forge
     conda install -c conda-forge pytest
     conda install -c conda-forge pytables
-    conda install -c conda-forge bgen-reader==3.0.7
+    conda install -c conda-forge bgen-reader==3.0.7 bgen=3.0.3
     conda install -c conda-forge matplotlib-venn
     conda install -c conda-forge numpy-sugar
     conda install -c bioconda snakemake-minimal
