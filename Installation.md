@@ -11,7 +11,7 @@ Next to the github package, you need install its dependencies. We recommend you 
 We recommend you install the limix based QTL mapping pipeline in a separate conda environment.
 Here we create the environment "limix_qtl", and use limix version 2.
 
-`conda create -n limix_qtl python=3 anaconda`
+`conda create -n limix_qtl python=3.7 anaconda`
 
 `source activate limix_qtl`
 
