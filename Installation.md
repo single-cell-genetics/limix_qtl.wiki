@@ -17,9 +17,11 @@ Here we create the environment "limix_qtl", and use limix version 2. (For faster
 
 `conda install -c anaconda pytest pytables`
 
-`conda install -c conda-forge bgen=3.0.3 bgen-reader==3.0.7`
+`conda install -c conda-forge bgen=4`
 
-`pip install "limix <3,>=2"`
+`pip install bgen-reader`
+
+`pip install glimix-core`
 
 
 ## Installation using docker/singularity
