@@ -18,7 +18,7 @@ For faster installations consider using mamba instead of conda, (by replacing co
 
 `conda install -c anaconda pytest pytables`
 
-`conda install -c conda-forge bgen=4`
+`conda install -c conda-forge bgen==4`
 
 `pip install bgen-reader`
 
@@ -39,13 +39,11 @@ From: continuumio/miniconda3
     git clone https://github.com/single-cell-genetics/limix_qtl.git
     conda packages
     conda config --add channels conda-forge
-    conda install -c conda-forge pytest
-    conda install -c conda-forge pytables
-    conda install -c conda-forge bgen-reader==3.0.7 bgen=3.0.3
+    conda install -c conda-forge pytest pytables
+    conda install -c conda-forge bgen-reader==4
     conda install -c conda-forge matplotlib-venn
-    conda install -c conda-forge numpy-sugar
-    conda install -c bioconda snakemake-minimal
-    pip install "limix <3,>=2"
+    pip install bgen-reader
+    pip install glimix-core
     # R
     R apt-get -y install r-base
     R --slave -e 'install.packages(c("BiocManager","dplyr","readr"))'
