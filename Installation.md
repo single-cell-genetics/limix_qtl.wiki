@@ -28,7 +28,7 @@ For faster installations consider using mamba instead of conda, (by replacing co
 ## Installation using docker/singularity
 
 ```
-Bootrasp: docker
+Bootstrap: docker
 From: continuumio/miniconda3
 ######################## Limix based QTL mapping ###########################
 %runscript
