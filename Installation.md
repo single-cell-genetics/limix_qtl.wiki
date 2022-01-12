@@ -36,19 +36,23 @@ From: continuumio/miniconda3
     /bin/bash
 %post
     export PATH=/opt/conda/bin:${PATH}
-    git clone https://github.com/single-cell-genetics/limix_qtl.git
-    conda packages
+    #git clone https://github.com/single-cell-genetics/limix_qtl.git
+    # Initiate conda
+    conda package
     conda config --add channels conda-forge
-    conda install -c conda-forge pytest pytables
-    conda install -c conda-forge bgen-reader==4
-    conda install -c conda-forge matplotlib-venn
+    # Install C & Python packages with conda.
+    conda install -c conda-forge pytest pytables matplotlib-venn bgen=4
+    # Install remaining Python packages with pip
     pip install bgen-reader
     pip install glimix-core
-    # R
-    R apt-get -y install r-base
+    # Install R
+    apt-get update 
+    apt-get -y install r-base
+    # Install R packages (from within R)
     R --slave -e 'install.packages(c("BiocManager","dplyr","readr"))'
     R --slave -e 'BiocManager::install(c("qvalue","multtest","rhdf5"))'
 ##############################################################################
+
 ```
 
 
