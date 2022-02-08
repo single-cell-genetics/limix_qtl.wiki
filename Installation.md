@@ -26,7 +26,7 @@ For faster installations consider using mamba instead of conda, (by replacing co
 
 
 ## Installation using docker/singularity
-
+Save the following lines as a docker "recipe/definition" file or use this the "limix.def" file in the repository.
 ```
 Bootstrap: docker
 From: continuumio/miniconda3
@@ -54,6 +54,8 @@ From: continuumio/miniconda3
 
 
 ```
+
+To create the image you need to run `sudo singularity build limix.simg ./limix.def`
 
 
 # Installation notes
