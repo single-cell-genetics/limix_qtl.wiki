@@ -63,6 +63,6 @@ To create the image you need to run `sudo singularity build limix.simg ./limix.d
 Some filesystems have file locking disabled, to be able to use the tool, which by default tries to lock the output file, use:
 	export HDF5_USE_FILE_LOCKING=FALSE
 
-Currently we only support limix 2, so please check you have installed the correct version.
+We only support limix v3, so please check you have installed the correct version.
 
 Please check and make sure your numpy is bound to intel MKL, which makes the analyses much faster (especially on intel machines). Please find further information [here](https://docs.anaconda.com/mkl-optimizations/index.html)
