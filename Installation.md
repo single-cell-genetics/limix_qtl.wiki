@@ -43,7 +43,7 @@ From: continuumio/miniconda3
     conda package
     conda config --add channels conda-forge
     # Install C & Python packages with conda.
-    conda install -c conda-forge pytest pytables matplotlib-venn bgen=4 pandas-plink
+    conda install -c conda-forge pytest pytables scikit-learn matplotlib-venn bgen=4 pandas-plink
     # Install remaining Python packages with pip
     pip install bgen-reader
     pip install glimix-core
