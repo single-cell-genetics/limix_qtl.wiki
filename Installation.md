@@ -16,7 +16,7 @@ For faster installations consider using mamba instead of conda, (by replacing co
 
 `source activate limix_qtl`
 
-`conda install -c anaconda pytest pytables`
+`conda install -c anaconda pytest pytables scikit-learn`
 
 `conda install -c conda-forge bgen=4 pandas-plink `
 
