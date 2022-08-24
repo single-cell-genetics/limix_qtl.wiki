@@ -45,6 +45,9 @@ From: continuumio/miniconda3
     # Install remaining Python packages with pip
     pip install bgen-reader
     pip install glimix-core
+    # Install R
+    apt-get update 
+    apt-get -y install r-base
     # Install R packages (from within R)
     R --slave -e 'install.packages(c("BiocManager","dplyr","readr"))'
     R --slave -e 'BiocManager::install(c("qvalue","multtest","rhdf5"))'
