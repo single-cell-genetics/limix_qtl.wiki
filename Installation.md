@@ -12,7 +12,7 @@ We recommend you install the limix based QTL mapping pipeline in a separate cond
 Here we create the environment "limix_qtl", and use limix version 2. 
 For faster installations consider using mamba instead of conda, (by replacing conda with mamba).
 
-`conda create -n limix_qtl python=3.7 anaconda`
+`conda create -n limix_qtl python=3.8 anaconda`
 
 `source activate limix_qtl`
 
@@ -30,8 +30,6 @@ Save the following lines as a docker "recipe/definition" file or use this the "l
 ```
 Bootstrap: docker
 From: continuumio/miniconda3
-Bootstrap: docker
-From: continuumio/miniconda3
 ######################## Limix based QTL mapping ###########################
 %runscript
     export PATH=/opt/conda/bin:${PATH}
@@ -43,7 +41,7 @@ From: continuumio/miniconda3
     conda package
     conda config --add channels conda-forge
     # Install C & Python packages with conda.
-    conda install -c conda-forge pytest pytables scikit-learn matplotlib-venn bgen=4 pandas-plink
+    conda install -c conda-forge python=3.8 pytest pytables scikit-learn matplotlib-venn bgen=4 pandas-plink
     # Install remaining Python packages with pip
     pip install bgen-reader
     pip install glimix-core
