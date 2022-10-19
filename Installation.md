@@ -41,7 +41,7 @@ From: continuumio/miniconda3
     conda package
     conda config --add channels conda-forge
     # Install C & Python packages with conda.
-    conda install -c conda-forge python=3.8 'blas=*=*mkl' 'numpy>=1.21' pytest pytables scikit-learn matplotlib-venn bgen=4 pandas-plink
+    conda install -c conda-forge python=3.8 'blas=*=*mkl' 'numpy>=1.21' pytest pytables scikit-learn matplotlib-venn bgen=4 pandas-plink h5py
     # Install remaining Python packages with pip
     pip install bgen-reader
     pip install glimix-core
@@ -52,6 +52,7 @@ From: continuumio/miniconda3
     R --slave -e 'install.packages(c("BiocManager","dplyr","readr"))'
     R --slave -e 'BiocManager::install(c("qvalue","multtest","rhdf5"))'
 ##############################################################################
+
 ```
 
 To create the image you need to run `sudo singularity build limix.simg ./limix.def`
