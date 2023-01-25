@@ -77,23 +77,20 @@ A tab separated text file
       sample3   0.002	0.55    1       0
       sample4   -0.3	0.1     0       1
 
-Using Plink this can be easily calculated. Follow the steps below:
+Using [Plink2](https://www.cog-genomics.org/plink/2.0/) this can be easily calculated. Follow the steps below:
 
 Start ideally with none imputed genotypes. (If not available do a stringent QC filter on call rate: "--inputProb 0.6" "-cr 1.0" Using genotype harmonizer to get the most HQ variants.) (NB. I took these steps from Plink but can be also done using for instance genotype harmonizer.)
 
-Remove SNPs with a low MAF frequency.
-`plink --bfile {input} --maf 0.05 --make-bed --out {output}`
-
-Delete SNPs which are not in Hardy-Weinberg equilibrium (HWE).
-`plink --bfile {input} --hwe 1e-6 --hwe-all --make-bed --out {output}`
+Remove SNPs with a low MAF frequency, and are out of HWE
+`/tools/plink2 --bfile {raw_genotype} --maf 0.05 --hwe 1e-6 --make-bed --out {raw_genotype_filtered}"`
 
 Prune variants (250 variants, window shift 50, indep at R2 0.2)
-`plink --bfile {input} --indep-pairwise 250 50 0.2 --out {output}`
+`plink2 --bfile {raw_genotype_filtered} --indep-pairwise 250 50 0.2 --bad-ld --out {out_pruning_info}"`
 
-Make IBD matrix:
-`plink --make-rel square --bfile {input}`
+Make king IBD matrix:
+`plink2 --bfile {raw_genotype_filtered} --extract {out_pruning_info}.prune.in --make-king square --out {king_ibd_out}`
 
-After running this command, the output *.rel and *.rel.id can be made into the kinship matrix. (The kinship needs to have the rel.id as row and column information.)
+After running this command, the output *.king and *.king.id can be made into the kinship matrix for QTL. Please make sure you multiply the king values by 2, to get in the normal 0-1 space. The kinship needs to have the king.id as row and column information.
 
 ### Sample mapping file
 A tab separated text file
