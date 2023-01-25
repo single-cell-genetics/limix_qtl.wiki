@@ -2,7 +2,7 @@ Information on snakemake
 
 
 ### Chunk file
-To run the pipeline on chunks you can use your feature annotation file to create chunking file for the snakemake pipeline.
+To run the pipeline on chunks you can use your feature annotation file to create chunking file for the [snakemake](https://github.com/single-cell-genetics/limix_qtl/blob/master/Snakemake.smk.py) pipeline.
 
 Below is the R code to create such a chunking file. You can put the numbers of genes per chunk yourself (currently 50).
 
