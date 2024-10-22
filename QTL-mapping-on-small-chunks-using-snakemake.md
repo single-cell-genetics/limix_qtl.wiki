@@ -43,7 +43,7 @@ for(chr in unique(gene_anno$chromosome)){
     chunks = c(chunks,(nrow(annotationRel)+1))
   }
   for(i in 1:(length(chunks)-1)){
-    print(paste(chr,":",annotationRel$start[chunks[i]],"-",annotationRel$end[(chunks[i+1]-1)],sep=""))
+    cat(paste(chr,":",annotationRel$start[chunks[i]],"-",annotationRel$end[(chunks[i+1]-1)],"\n",sep=""))
   }
 }
 sink()
